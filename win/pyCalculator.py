@@ -11,9 +11,6 @@ class runCalculator():
             pady=10
         )
         self.root_icon_path = "C:\\Users\\Lance\\Documents\\Programming Projects\\Python Project\\pyCalculator\\assets\\pyCalcIcon.png"
-        
-        self.history_expression = []
-        self.history_result = []
 
         self.expression = ''
         self.userInput = ''
@@ -45,7 +42,7 @@ class runCalculator():
             bg ='black',
             foreground='#6b6b6b',
             anchor='e'
-        ).grid(row=0, column=1, columnspan=4, sticky='e')
+        ).grid(row=0, column=1, columnspan=3, sticky='nsew')
         self.displayExpression_var = tk.StringVar(value='')
         self.displayExpression = tk.Label(
             self.root,
@@ -192,7 +189,7 @@ class runCalculator():
             padx=20,
             pady=15,
         )
-        self.return_Button.grid(row=0, column=0, sticky='w', pady=5)
+        self.return_Button.grid(row=0, column=0, sticky='nsew')
     
     def sys_returnPage(self, master):
             master.deiconify()
