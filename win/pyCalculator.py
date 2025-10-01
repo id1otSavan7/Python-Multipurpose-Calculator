@@ -1,103 +1,175 @@
 import tkinter as tk
 import re
 
+DEFAULT_BACKGROUND = '#000000'
+OPTIONMENU_BACKGROUND = '#333333'
+ENTRY_BACKGROUND = '#050505'
+FONT_COLOR = '#6b6b6b'
+BUTTON_COLOR = '#0f0f0f'
+ACTIVE_BUTTON_COLOR = '#1f1f1f'
+ACTIVE_FONT_COLOR = '#3b3b3b'
+
+DEFAULT_FONT = ('Arial', 10)
+HEADER_FONT = ('Arial', 16, 'bold')
+SUBCONTENT_FONT = ('Arial', 9)
+BUTTON_FONT = ('Arial', 12, 'bold')
+NAVIGATION_BUTTON_FONT = ('Arial', 12, 'bold')
+EXPRESSION_FONT = ('Arial', 12)
+USER_INPUT_FONT = ('Arial', 21)
+
 class runCalculator():
     def __init__(self, parent, controller):
         self.page = tk.Frame(parent)
-        self.controller = controller
+        self.page_controller = controller
         self.page.config(
-            bg='yellow',
-            padx=10,
-            pady=10
+            bg=DEFAULT_BACKGROUND,
         )
-        #self.page_icon_path = "C:\\Users\\Lance\\Documents\\Programming Projects\\Python Project\\pyCalculator\\assets\\pyCalcIcon.png"
 
         self.expression = ''
         self.userInput = ''
-        self.keys = [
-            ('C', 2, 0), ('√', 2, 1), ('%', 2, 2), ('<<', 2, 3),
-            ('7', 3, 0), ('8', 3, 1), ('9', 3, 2), ('÷', 3, 3),
-            ('4', 4, 0), ('5', 4, 1), ('6', 4, 2), ('x', 4, 3),
-            ('1', 5, 0), ('2', 5, 1), ('3', 5, 2), ('-', 5, 3),
-            ('.', 6, 0), ('0', 6, 1), ('=', 6, 2), ('+', 6, 3), 
-        ]
-        
-        """self.page_icon = tk.PhotoImage(file=self.page_icon_path)
-        self.page.iconphoto(True, self.page_icon)
-        self.page.title("pyCalculator")
-        self.page.geometry("320x510")
-        self.page.resizable(False, False)"""
 
-        self.mainWindow_Widgets()
+        self.create_titleHeader()
+        self.create_displayExpression()
+        self.create_navigationButtons()
+        self.create_interactableKeys()
 
-        # Override X button behavior
-        #self.page.protocol("WM_DELETE_WINDOW", lambda: self.sys_returnPage(self.master))
+        self.page.grid_rowconfigure(1, weight=1)
+        self.page.grid_rowconfigure(3, weight=1)
+        for j in range(4):
+            self.page.grid_columnconfigure(j, weight=1)
 
-    def mainWindow_Widgets(self):
-        #self.create_returnButton(self.master)
-        tk.Label(
+    def create_titleHeader(self):
+        self.page_headerFrame = tk.Frame(
             self.page,
+            bg=DEFAULT_BACKGROUND,
+        ) 
+        self.page_headerFrame.grid(row = 0, column=0, columnspan=4, sticky='nsew')
+        
+        tk.Label(
+            self.page_headerFrame,
             text = 'Standard PyCalculator',
             font = ('Sans Serif', 14, 'bold'),
             bg ='black',
             foreground='#6b6b6b',
-            anchor='e'
-        ).grid(row=0, column=0, columnspan=3, sticky='nsew')
+            #anchor='e'
+        ).grid(row=0, column=0, sticky='nsew', padx=1, pady=1)
+
+    def create_displayExpression(self):
+        self.page_displayFrame = tk.Frame(
+            self.page,
+            bg=DEFAULT_BACKGROUND,
+            padx=5,
+            pady=5
+        )
+        self.page_displayFrame.grid(row=1, column=0, columnspan=4, sticky='nsew')
+
         self.displayExpression_var = tk.StringVar(value='')
         self.displayExpression = tk.Label(
-            self.page,
+            self.page_displayFrame,
             textvariable=self.displayExpression_var,
-            font=('Sans Serif', 12),
+            font= EXPRESSION_FONT,
             anchor='e',
             bd=1,
             relief='solid',
-            pady=5,
-            foreground='#4b4b4b',
-            bg='black',
+            pady=2,
+            foreground= FONT_COLOR,
+            bg=DEFAULT_BACKGROUND,
+            highlightcolor="#D0D0D0",
+            highlightthickness=1,
         )
-        self.displayExpression.grid(row=1, column=0, columnspan=4, sticky='we')
+        self.displayExpression.grid(row=0, column=0, columnspan=4, sticky='nsew', padx=1, pady=1)
         
         self.getExpression_var = tk.StringVar(value='0')
         self.getExpression = tk.Label(
-            self.page,
+            self.page_displayFrame,
             textvariable= self.getExpression_var,
-            font=('Sans Serif', 24),
+            font=USER_INPUT_FONT,
             anchor='e',   
             bd=1,
             relief='solid',
-            pady=10,
+            pady=5,
             foreground='#6b6b6b',
-            bg='black',         
+            bg=DEFAULT_BACKGROUND,
+            highlightcolor="#D0D0D0",
+            highlightthickness=1,         
         )
-        self.getExpression.grid(row=2, column=0, columnspan=4, sticky='we')
+        self.getExpression.grid(row=1, column=0, columnspan=4, sticky='nsew', padx=1,pady=1)
+
+        for i in range(2):
+            self.page_displayFrame.grid_rowconfigure(i, weight=1)
+        for j in range(4):
+            self.page_displayFrame.grid_columnconfigure(j, weight=1)
+    
+    def create_navigationButtons(self):
+        self.navigation_target = [
+            ('Unit', 'run_Length_pyConverter'),
+            ('BMI', 'runPy_BMI_Calculator')
+            ]
+        
+        self.page_navigationFrame = tk.Frame(
+            self.page,
+            bg=DEFAULT_BACKGROUND
+        )
+        self.page_navigationFrame.grid(row=2, column=0, columnspan=4, sticky='nsew')
+        
+        for icon, target in self.navigation_target:
+            self.nav_Button = tk.Button(
+                self.page_navigationFrame,
+                text=icon,
+                bd=0,
+                font=NAVIGATION_BUTTON_FONT,
+                bg=BUTTON_COLOR,
+                foreground=FONT_COLOR,
+                activebackground=ACTIVE_BUTTON_COLOR,
+                activeforeground=ACTIVE_FONT_COLOR,
+                command= lambda page = target: self.page_controller.view_page(page),
+                padx=20,
+                pady=1
+            )
+            self.nav_Button.pack(side='left', padx=4, pady=5)
+
+    def create_interactableKeys(self):
+        self.keys = [
+            ('C', 0, 0), ('√', 0, 1), ('%', 0, 2), ('<<', 0, 3),
+            ('7', 1, 0), ('8', 1, 1), ('9', 1, 2), ('÷', 1, 3),
+            ('4', 2, 0), ('5', 2, 1), ('6', 2, 2), ('x', 2, 3),
+            ('1', 3, 0), ('2', 3, 1), ('3', 3, 2), ('-', 3, 3),
+            ('.', 4, 0), ('0', 4, 1), ('=', 4, 2), ('+', 4, 3), 
+        ]
+
+        self.page_interactablesFrame = tk.Frame(
+            self.page,
+            bg=DEFAULT_BACKGROUND,
+        )
+        self.page_interactablesFrame.grid(row=3, column=0, columnspan=4, sticky='nsew')
 
         for val, valRow, valCol in self.keys:
             self.btn = tk.Button(
-                self.page,
+                self.page_interactablesFrame,
                 text=val,
                 command= lambda x=val: self.addExpression(x),
-                font=("Sans Serif", 16, 'bold'),
-                foreground='#6b6b6b',
+                font=BUTTON_FONT,
+                foreground=FONT_COLOR,
                 bd=0,
-                bg='#0f0f0f',
-                activebackground='#1f1f1f',
-                activeforeground='#3b3b3b',
+                bg=BUTTON_COLOR,
+                activebackground=ACTIVE_BUTTON_COLOR,
+                activeforeground=ACTIVE_FONT_COLOR,
                 relief='raised',
                 padx=5,
                 pady=5,
             )
             self.btn.grid(
-                row=valRow+1, 
+                row=valRow, 
                 column=valCol, 
                 sticky='nsew',
                 padx=1,
                 pady=1,
                 )
         
-        for winRow in range(8):
-            self.page.grid_rowconfigure(winRow, weight=1)
+        for winRow in range(5):
+            self.page_interactablesFrame.grid_rowconfigure(winRow, weight=1)
         for winColumn in range(4):
-            self.page.grid_columnconfigure(winColumn, weight=1)
+            self.page_interactablesFrame.grid_columnconfigure(winColumn, weight=1)
 
     def addExpression(self, char):
         if char in ('+', '-', 'x', '÷', '%', '√', '0'):
@@ -144,10 +216,8 @@ class runCalculator():
             if '√' in result:
                 result = re.sub(r'√(\d+(\.\d+)?)', r'\1**0.5', result)
             result = eval(result)
-            self.history_expression.append(self.expression)
-            self.userInput = f"{result:.4f}"
+            self.userInput = f"{result:.4f}".rstrip('0').rstrip('.')
             self.getExpression_var.set(f"{result}")
-            self.history_result.append(result)
             self.expression = self.userInput
             self.displayExpression_var.set(self.userInput)
         except Exception as e:
@@ -172,32 +242,3 @@ class runCalculator():
 
     def calcHistory(self):
         pass
-
-    """def create_returnButton(self, master):
-        self.return_Button = tk.Button(
-            self.page, 
-            text='<',
-            font=("Sans Serif", 16, 'bold'),
-            anchor='w',
-            foreground='#6b6b6b',
-            bd=0,
-            bg="#000000",
-            activebackground="#1f1f1f",
-            activeforeground='#3b3b3b',
-            relief='raised',
-            command= lambda: controller.view_page(''),
-            padx=20,
-            pady=15,
-        )
-        self.return_Button.grid(row=0, column=0, sticky='nsew')"""
-    
-    """def sys_returnPage(self, master):
-            master.deiconify()
-            self.page.destroy()"""
-    
-
-        
-
-
-
-

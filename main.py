@@ -10,17 +10,15 @@ class mainWindow():
         self.pages = {}
         self.active_page = (
             runCalculator,
-            runBMICalc,
             runLengthConv,
+            runBMICalc,
         )
 
-        self.root.title("Multipurpose PyCalculator")
-        self.root.geometry("320x510")
-        #self.root.resizable(False,False)
+        self.root.title("PyCalculator")
         
-        self.root_icon_path = 'C:\\Users\\Lance\\Documents\\Programming Projects\\Python Project\\pyCalculator\\assets\\pyControlPanel.png'
+        self.root_icon_path = 'C:\\Users\\Lance\\Documents\\Programming Projects\\Python Project\\pyCalculator\\assets\\pyCalcIcon.png'
         self.root_icon = tk.PhotoImage(file=self.root_icon_path)
-        self.root.iconphoto(False, self.root_icon)
+        self.root.iconphoto(True, self.root_icon)
         
         self.root.config(
             bg='black',
