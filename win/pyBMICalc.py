@@ -7,51 +7,53 @@ ACTIVE_BUTTON_COLOR = '#1f1f1f'
 ACTIVE_FONT_COLOR = '#3b3b3b'
 
 class runPy_BMI_Calculator():
-    def __init__(self, master):
+    def __init__(self, parent, controller):
+        self.page = tk.Frame(parent)
+        self.page_controller = controller
+
         self.user_Height = ''
         self.user_Weight = ''
         self.bmiResult = 0
         self.active_var = None
-        self.master = master
-        self.root = tk.Toplevel()
-
-        self.root.title('BMI PyCalculator')
-        self.root.geometry('320x510')
-        self.root.resizable(False, False)
         
-        self.root_icon_path = 'C:\\Users\\Lance\\Documents\\Programming Projects\\Python Project\\pyCalculator\\assets\\pyCalcIcon.png'
-        self.root_icon = tk.PhotoImage(file=self.root_icon_path)
-        self.root.iconphoto(True, self.root_icon)
 
-        self.root.config(
+        """self.page.title('BMI PyCalculator')
+        self.page.geometry('320x510')
+        self.page.resizable(False, False)
+        
+        self.page_icon_path = 'C:\\Users\\Lance\\Documents\\Programming Projects\\Python Project\\pyCalculator\\assets\\pyCalcIcon.png'
+        self.page_icon = tk.PhotoImage(file=self.page_icon_path)
+        self.page.iconphoto(True, self.page_icon)"""
+
+        self.page.config(
             bg=DEFAULT_BACKGROUND,
             padx=10,
             pady=10,
         )
-        self.root_mainFrame = tk.Frame(
-            self.root,
+        self.page_mainFrame = tk.Frame(
+            self.page,
             bg=DEFAULT_BACKGROUND,
         )
-        self.root_mainFrame.grid(row=0, column=0, columnspan=3, sticky='nsew')
+        self.page_mainFrame.grid(row=0, column=0, columnspan=3, sticky='nsew')
 
-        self.create_TitleHeader(self.master)
+        self.create_TitleHeader()
         self.create_UserEntry()
         self.create_DisplayResult()
         self.create_UserKeyInteractables()
 
-        self.root.protocol("WM_DELETE_WINDOW", lambda: self.sys_returnPage(self.master))
+        #self.page.protocol("WM_DELETE_WINDOW", lambda: self.sys_returnPage(self.master))
 
-    def create_TitleHeader(self, master):
-        self.root_titleHeader = tk.Frame(
-            self.root_mainFrame,
+    def create_TitleHeader(self):
+        self.page_titleHeader = tk.Frame(
+            self.page_mainFrame,
             bg=DEFAULT_BACKGROUND
         )
-        self.root_titleHeader.grid(row=0, column=0 ,columnspan=3, sticky='nsew')
+        self.page_titleHeader.grid(row=0, column=0 ,columnspan=3, sticky='nsew')
 
-        self.create_returnButton(master)
+        self.create_returnButton()
 
         tk.Label(
-            self.root_titleHeader,
+            self.page_titleHeader,
             text='BMI PyCalculator',
             font=('Arial', 16, 'bold'),
             justify='left',
@@ -60,9 +62,9 @@ class runPy_BMI_Calculator():
             foreground=FONT_COLOR,
         ).grid(row=0, column=1, columnspan=3, sticky='w')
 
-    def create_returnButton(self, master):
+    def create_returnButton(self):
         self.returnButton = tk.Button(
-            self.root_titleHeader,
+            self.page_titleHeader,
             text='<',
             font=('Arial', 16, 'bold'),
             bd=0,
@@ -71,18 +73,18 @@ class runPy_BMI_Calculator():
             foreground=FONT_COLOR,
             activebackground= ACTIVE_BUTTON_COLOR,
             activeforeground= ACTIVE_FONT_COLOR,
-            command = lambda: self.sys_returnPage(master)
+            command = lambda: self.page_controller.view_page('runCalculator')
         )
         self.returnButton.grid(row=0, column=0, sticky='nsew')
 
     def create_UserEntry(self):
-        self.root_userEntryFrame = tk.Frame(
-            self.root_mainFrame,
+        self.page_userEntryFrame = tk.Frame(
+            self.page_mainFrame,
             bg=DEFAULT_BACKGROUND,
             pady=5,
             padx=5,
         )
-        self.root_userEntryFrame.grid(row=1, rowspan=2, column=0, columnspan=3, sticky='nsew')
+        self.page_userEntryFrame.grid(row=1, rowspan=2, column=0, columnspan=3, sticky='nsew')
 
         self.displayHeight = tk.StringVar(value='0')
         self.displayWeight = tk.StringVar(value='0')
@@ -94,14 +96,14 @@ class runPy_BMI_Calculator():
 
         for title, titleRow, titleCol, entry_var, entryRow, entryCol, entryColSpan, unit, unitRow, unitCol in self.user_Entries:
             tk.Label(
-                self.root_userEntryFrame,
+                self.page_userEntryFrame,
                 text=title,
                 font=('Arial', 11, 'bold'),
                 bg=DEFAULT_BACKGROUND,
                 foreground=FONT_COLOR,
             ).grid(row=titleRow, column=titleCol, sticky='nsew', padx=1,pady=2)
             self.user_Entry = tk.Entry(
-                self.root_userEntryFrame,
+                self.page_userEntryFrame,
                 textvariable=entry_var,
                 font=('Arial', 13, 'bold'),
                 bd=0,
@@ -113,7 +115,7 @@ class runPy_BMI_Calculator():
             self.user_Entry.grid(row=entryRow,column=entryCol,columnspan= entryColSpan,sticky='nsew',padx=1,pady=2,)
             self.user_Entry.bind("<FocusIn>", lambda e, v=entry_var: self.set_active(v))
             tk.Label(
-                self.root_userEntryFrame,
+                self.page_userEntryFrame,
                 text=unit,
                 font=('Arial', 9, 'italic'),
                 bg=DEFAULT_BACKGROUND,
@@ -121,13 +123,13 @@ class runPy_BMI_Calculator():
             ).grid(row=unitRow, column=unitCol, sticky='nsew', padx=1, pady=2)
 
         for i in range(2):
-            self.root_userEntryFrame.grid_rowconfigure(i, weight=1)
+            self.page_userEntryFrame.grid_rowconfigure(i, weight=1)
         for j in range(3):
-            self.root_userEntryFrame.grid_columnconfigure(j, weight=1)
+            self.page_userEntryFrame.grid_columnconfigure(j, weight=1)
 
     def create_DisplayResult(self):
-        self.root_displayFrame = tk.Frame(
-            self.root_mainFrame,
+        self.page_displayFrame = tk.Frame(
+            self.page_mainFrame,
             bg=DEFAULT_BACKGROUND,
             padx=25,
             pady=5,
@@ -136,7 +138,7 @@ class runPy_BMI_Calculator():
             highlightthickness=2,
             highlightcolor='white',
         )
-        self.root_displayFrame.grid(row=3, column=0, columnspan=2, sticky='nsew', padx=40)
+        self.page_displayFrame.grid(row=3, column=0, columnspan=2, sticky='nsew', padx=40)
         
         self.remarks_Height_var = tk.StringVar(value = '0')
         self.remarks_Weight_var = tk.StringVar(value = '0')
@@ -149,21 +151,21 @@ class runPy_BMI_Calculator():
         ]
         for title, titleRow, titleCol, var, varRow, varCol, unit, unitRow, unitCol in self.display_remarks:
             tk.Label(
-                self.root_displayFrame,
+                self.page_displayFrame,
                 text=title,
                 font=('Arial', 10),
                 bg=DEFAULT_BACKGROUND,
                 foreground=FONT_COLOR,
             ).grid(row=titleRow, column=titleCol, sticky='w', padx=5, pady=5)
             tk.Label(
-                self.root_displayFrame,
+                self.page_displayFrame,
                 textvariable=var,
                 font=('Arial', 10),
                 bg=DEFAULT_BACKGROUND,
                 foreground=FONT_COLOR,
             ).grid(row=varRow, column=varCol, sticky='w', padx=5, pady=5)
             tk.Label(
-                self.root_displayFrame,
+                self.page_displayFrame,
                 text=unit,
                 font=('Arial', 10),
                 bg=DEFAULT_BACKGROUND,
@@ -171,18 +173,18 @@ class runPy_BMI_Calculator():
             ).grid(row=unitRow, column=unitCol, sticky='w', padx=5, pady=5)
 
         for i in range(3):
-            self.root_displayFrame.grid_rowconfigure(i, weight=1)
+            self.page_displayFrame.grid_rowconfigure(i, weight=1)
         for j in range(3):
-            self.root_displayFrame.grid_columnconfigure(j, weight=1)
+            self.page_displayFrame.grid_columnconfigure(j, weight=1)
 
     def create_UserKeyInteractables(self):
-        self.root_interactablesFrame = tk.Frame(
-            self.root_mainFrame,
+        self.page_interactablesFrame = tk.Frame(
+            self.page_mainFrame,
             bg=DEFAULT_BACKGROUND,
             padx=5,
             pady=25,
         )
-        self.root_interactablesFrame.grid(
+        self.page_interactablesFrame.grid(
             row=4, column=0, columnspan=3, sticky='nsew'
         )
 
@@ -195,7 +197,7 @@ class runPy_BMI_Calculator():
         
         for key, rowVal, colVal, colSpan in map(lambda b: b if len(b) == 4 else (*b, 1), self.interactable_keys):
             self.key_Buttons = tk.Button(
-                self.root_interactablesFrame,
+                self.page_interactablesFrame,
                 text=key,
                 font=('Arial', 16, 'bold'),
                 padx=5,
@@ -213,13 +215,13 @@ class runPy_BMI_Calculator():
             )
 
         for i in range(4):
-            self.root_interactablesFrame.grid_rowconfigure(i, weight=1)
+            self.page_interactablesFrame.grid_rowconfigure(i, weight=1)
         for j in range(4):
-            self.root_interactablesFrame.grid_columnconfigure(j, weight=1)
+            self.page_interactablesFrame.grid_columnconfigure(j, weight=1)
 
     def sys_returnPage(self, master):
         master.deiconify()
-        self.root.destroy()
+        self.page.destroy()
 
     def set_active(self, var):
         self.active_var = var

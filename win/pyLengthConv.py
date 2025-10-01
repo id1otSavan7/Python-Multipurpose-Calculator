@@ -15,8 +15,10 @@ BUTTON_FONT = ('Arial', 12, 'bold')
 ENTRY_FONT = ('Arial', 12)
 
 class run_Length_pyConverter():
-    def __init__(self, master):
-        self.master = master
+    def __init__(self, parent, controller):
+        self.page = tk.Frame(parent)
+        self.page_controller = controller
+        
         self.active_entry = None
         self.val_unit_from = ''
         self.val_unit_to = ''
@@ -86,51 +88,51 @@ class run_Length_pyConverter():
 
         ###################################################################################################################
 
-        self.root = tk.Toplevel()
+        """self.page = tk.Toplevel()
 
-        self.root.title('Length PyConverter')
-        self.root.geometry('320x510')
-        self.root.resizable(False, False)
-        self.root.config(
+        self.page.title('Length PyConverter')
+        self.page.geometry('320x510')
+        self.page.resizable(False, False)"""
+        self.page.config(
             bg=DEFAULT_BACKGROUND,
             padx=8,
             pady=10,
         )
 
-        #self.root_icon_path = ''
-        #self.root_icon = PhotoImage(file = self.root_icon_path)
-        #self.root.iconphoto(True, self.root_icon)
+        #self.page_icon_path = ''
+        #self.page_icon = PhotoImage(file = self.page_icon_path)
+        #self.page.iconphoto(True, self.page_icon)
 
-        self.root_mainFrame = tk.Frame(
-            self.root,
+        self.page_mainFrame = tk.Frame(
+            self.page,
             bg=DEFAULT_BACKGROUND
         )
-        self.root_mainFrame.grid(row=0, column=0, sticky='nsew')
+        self.page_mainFrame.grid(row=0, column=0, sticky='nsew')
 
-        self.create_titleHeader(self.master)
+        self.create_titleHeader()
         self.create_unitNavigation()
         self.create_userEntry()
         self.create_interactableKeys()
 
         self.set_activeCategory('Length')
-        self.root.protocol('WM_DELETE_WINDOW', lambda master=self.master: self.sys_returnPage(master))
+        #self.page.protocol('WM_DELETE_WINDOW', lambda master=self.master: self.sys_returnPage(master))
 
-    def sys_returnPage(self, master):
+    """def sys_returnPage(self, master):
         master.deiconify()
-        self.root.destroy()
+        self.page.destroy()"""
 
     def sys_activeEntryVar(self, var):
         self.active_entry = var
 
-    def create_titleHeader(self, master):
-        self.root_headerFrame = tk.Frame(
-            self.root_mainFrame,
+    def create_titleHeader(self):
+        self.page_headerFrame = tk.Frame(
+            self.page_mainFrame,
             bg = DEFAULT_BACKGROUND,
         )
 
-        self.root_headerFrame.grid(row=0, column=0, sticky='nsew')
+        self.page_headerFrame.grid(row=0, column=0, sticky='nsew')
         self.returnButton = tk.Button(
-            self.root_headerFrame,
+            self.page_headerFrame,
             text='<',
             font=BUTTON_FONT,
             bg=BUTTON_COLOR,
@@ -138,11 +140,11 @@ class run_Length_pyConverter():
             activebackground=ACTIVE_BUTTON_COLOR,
             activeforeground=ACTIVE_FONT_COLOR,
             bd=0,
-            command= lambda : self.sys_returnPage(master)
+            command= lambda : self.page_controller.view_page('runCalculator')
         )
         self.returnButton.grid(row=0, column=0, sticky='nsew')
         tk.Label(
-            self.root_headerFrame,
+            self.page_headerFrame,
             text='Length PyConverter',
             font=HEADER_FONT,
             bg=DEFAULT_BACKGROUND,
@@ -150,15 +152,15 @@ class run_Length_pyConverter():
         ).grid(row=0, column=1, sticky='w')
     
     def create_unitNavigation(self):
-        self.root_navigationFrame = tk.Frame(
-            self.root_mainFrame,
+        self.page_navigationFrame = tk.Frame(
+            self.page_mainFrame,
             bg=DEFAULT_BACKGROUND,
         )
-        self.root_navigationFrame.grid(row=1, column=0, sticky='nsew', padx=5, pady=5)
+        self.page_navigationFrame.grid(row=1, column=0, sticky='nsew', padx=5, pady=5)
         
         for unitCat in self.list_of_units.keys():
             self.navButton = tk.Button(
-                self.root_navigationFrame,
+                self.page_navigationFrame,
                 text=unitCat,
                 command= lambda category= unitCat : self.set_activeCategory(category),
                 font=('Arial', 9, 'bold'),
@@ -174,18 +176,18 @@ class run_Length_pyConverter():
             self.navButton.pack(side='left', padx= 1, pady=5)
 
     def create_userEntry(self):
-        self.root_entryFrame = tk.Frame(
-            self.root_mainFrame,
+        self.page_entryFrame = tk.Frame(
+            self.page_mainFrame,
             bg=DEFAULT_BACKGROUND,
             pady=20,
             padx=5,
         )
-        self.root_entryFrame.grid(row=2, column=0, sticky='nsew')
+        self.page_entryFrame.grid(row=2, column=0, sticky='nsew')
 
         ### [ USER ENTRY ] ###
         ### USER INPUT VALUE - UNIT FROM ###
         self.user_inputFrom = tk.Entry(
-            self.root_entryFrame,
+            self.page_entryFrame,
             textvariable=self.val_unit_from_var,
         )
         self.user_inputFrom.config(
@@ -204,7 +206,7 @@ class run_Length_pyConverter():
         self.user_inputFrom.bind('<FocusIn>', lambda e, var = self.val_unit_from_var : self.sys_activeEntryVar(var))
 
         self.unitMenu_From = tk.OptionMenu(
-            self.root_entryFrame,
+            self.page_entryFrame,
             self.unit_from,
             ""
         )
@@ -234,7 +236,7 @@ class run_Length_pyConverter():
         
         ### SYSTEM OUTPUT VALUE - UNIT TO ###
         self.sys_outputTo = tk.Entry(
-            self.root_entryFrame,
+            self.page_entryFrame,
             textvariable=self.val_unit_to_var,
         )
         self.sys_outputTo.config(
@@ -248,7 +250,7 @@ class run_Length_pyConverter():
         self.sys_outputTo.grid(row=1, column=0, columnspan=2, sticky='nsew', padx= 2, pady=2)
 
         self.unitMenu_To = tk.OptionMenu(
-            self.root_entryFrame,
+            self.page_entryFrame,
             self.unit_to,
             ""
         ) 
@@ -279,18 +281,18 @@ class run_Length_pyConverter():
         
 
         for i in range(2):
-            self.root_entryFrame.grid_rowconfigure(i, weight=1)
+            self.page_entryFrame.grid_rowconfigure(i, weight=1)
         for j in range(4):
-            self.root_entryFrame.grid_columnconfigure(i, weight=1)
+            self.page_entryFrame.grid_columnconfigure(i, weight=1)
 
     def create_interactableKeys(self):
-        self.root_interactableKeysFrame = tk.Frame(
-            self.root_mainFrame,
+        self.page_interactableKeysFrame = tk.Frame(
+            self.page_mainFrame,
             bg =DEFAULT_BACKGROUND,
             pady=50,
             padx=5,
         )
-        self.root_interactableKeysFrame.grid(row=3, column=0, sticky='nsew')
+        self.page_interactableKeysFrame.grid(row=3, column=0, sticky='nsew')
 
         self.interactable_keys = [
             ('7', 0, 0), ('8', 0, 1), ('9', 0 ,2), ('<', 0, 3),
@@ -301,7 +303,7 @@ class run_Length_pyConverter():
 
         for key, rowVal, colVal, colSpan in map(lambda b: b if len(b) == 4 else (*b, 1), self.interactable_keys):
             self.key_Buttons = tk.Button(
-                self.root_interactableKeysFrame,
+                self.page_interactableKeysFrame,
                 text=key,
                 font=('Arial', 16, 'bold'),
                 padx=5,
@@ -319,9 +321,9 @@ class run_Length_pyConverter():
             )
 
         for i in range(4):
-            self.root_interactableKeysFrame.grid_rowconfigure(i, weight=1)
+            self.page_interactableKeysFrame.grid_rowconfigure(i, weight=1)
         for j in range(4):
-            self.root_interactableKeysFrame.grid_columnconfigure(j, weight=1)
+            self.page_interactableKeysFrame.grid_columnconfigure(j, weight=1)
 
     def set_activeCategory(self, category): 
             self.current_category = category

@@ -2,15 +2,15 @@ import tkinter as tk
 import re
 
 class runCalculator():
-    def __init__(self, master):
-        self.master = master
-        self.root = tk.Toplevel()
-        self.root.config(
-            bg='black',
+    def __init__(self, parent, controller):
+        self.page = tk.Frame(parent)
+        self.controller = controller
+        self.page.config(
+            bg='yellow',
             padx=10,
             pady=10
         )
-        self.root_icon_path = "C:\\Users\\Lance\\Documents\\Programming Projects\\Python Project\\pyCalculator\\assets\\pyCalcIcon.png"
+        #self.page_icon_path = "C:\\Users\\Lance\\Documents\\Programming Projects\\Python Project\\pyCalculator\\assets\\pyCalcIcon.png"
 
         self.expression = ''
         self.userInput = ''
@@ -22,30 +22,30 @@ class runCalculator():
             ('.', 6, 0), ('0', 6, 1), ('=', 6, 2), ('+', 6, 3), 
         ]
         
-        self.root_icon = tk.PhotoImage(file=self.root_icon_path)
-        self.root.iconphoto(True, self.root_icon)
-        self.root.title("pyCalculator")
-        self.root.geometry("320x510")
-        self.root.resizable(False, False)
+        """self.page_icon = tk.PhotoImage(file=self.page_icon_path)
+        self.page.iconphoto(True, self.page_icon)
+        self.page.title("pyCalculator")
+        self.page.geometry("320x510")
+        self.page.resizable(False, False)"""
 
         self.mainWindow_Widgets()
 
         # Override X button behavior
-        self.root.protocol("WM_DELETE_WINDOW", lambda: self.sys_returnPage(self.master))
+        #self.page.protocol("WM_DELETE_WINDOW", lambda: self.sys_returnPage(self.master))
 
     def mainWindow_Widgets(self):
-        self.create_returnButton(self.master)
+        #self.create_returnButton(self.master)
         tk.Label(
-            self.root,
+            self.page,
             text = 'Standard PyCalculator',
-            font = ('Sans Serif', 16, 'bold'),
+            font = ('Sans Serif', 14, 'bold'),
             bg ='black',
             foreground='#6b6b6b',
             anchor='e'
-        ).grid(row=0, column=1, columnspan=3, sticky='nsew')
+        ).grid(row=0, column=0, columnspan=3, sticky='nsew')
         self.displayExpression_var = tk.StringVar(value='')
         self.displayExpression = tk.Label(
-            self.root,
+            self.page,
             textvariable=self.displayExpression_var,
             font=('Sans Serif', 12),
             anchor='e',
@@ -59,7 +59,7 @@ class runCalculator():
         
         self.getExpression_var = tk.StringVar(value='0')
         self.getExpression = tk.Label(
-            self.root,
+            self.page,
             textvariable= self.getExpression_var,
             font=('Sans Serif', 24),
             anchor='e',   
@@ -73,7 +73,7 @@ class runCalculator():
 
         for val, valRow, valCol in self.keys:
             self.btn = tk.Button(
-                self.root,
+                self.page,
                 text=val,
                 command= lambda x=val: self.addExpression(x),
                 font=("Sans Serif", 16, 'bold'),
@@ -95,9 +95,9 @@ class runCalculator():
                 )
         
         for winRow in range(8):
-            self.root.grid_rowconfigure(winRow, weight=1)
+            self.page.grid_rowconfigure(winRow, weight=1)
         for winColumn in range(4):
-            self.root.grid_columnconfigure(winColumn, weight=1)
+            self.page.grid_columnconfigure(winColumn, weight=1)
 
     def addExpression(self, char):
         if char in ('+', '-', 'x', '÷', '%', '√', '0'):
@@ -173,9 +173,9 @@ class runCalculator():
     def calcHistory(self):
         pass
 
-    def create_returnButton(self, master):
+    """def create_returnButton(self, master):
         self.return_Button = tk.Button(
-            self.root, 
+            self.page, 
             text='<',
             font=("Sans Serif", 16, 'bold'),
             anchor='w',
@@ -185,15 +185,15 @@ class runCalculator():
             activebackground="#1f1f1f",
             activeforeground='#3b3b3b',
             relief='raised',
-            command= lambda: self.sys_returnPage(master),
+            command= lambda: controller.view_page(''),
             padx=20,
             pady=15,
         )
-        self.return_Button.grid(row=0, column=0, sticky='nsew')
+        self.return_Button.grid(row=0, column=0, sticky='nsew')"""
     
-    def sys_returnPage(self, master):
+    """def sys_returnPage(self, master):
             master.deiconify()
-            self.root.destroy()
+            self.page.destroy()"""
     
 
         
