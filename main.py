@@ -2,7 +2,7 @@ import tkinter as tk
 from tkinter import messagebox as sys_msg
 from win.pyCalculator import runCalculator
 from win.pyBMICalc import runPy_BMI_Calculator as runBMICalc
-from win.pyLengthConv import run_Length_pyConverter as runLengthConv
+from win.pyConvertion import run_Length_pyConverter as runLengthConv
 
 class mainWindow():
     def __init__(self):

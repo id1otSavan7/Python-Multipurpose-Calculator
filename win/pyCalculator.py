@@ -102,7 +102,7 @@ class runCalculator():
     
     def create_navigationButtons(self):
         self.navigation_target = [
-            ('Unit', 'run_Length_pyConverter'),
+            ('CONV', 'run_Length_pyConverter'),
             ('BMI', 'runPy_BMI_Calculator')
             ]
         
